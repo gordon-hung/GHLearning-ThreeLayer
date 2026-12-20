@@ -1,56 +1,66 @@
-# GHLearning-ThreeLayer
+# ghlearning-threelayer
 
-**Gordon Hung Learning ThreeLayer**
+**English** | [繁體中文](README.zh-TW.md)
 
-三層架構模型是邏輯設計的基礎框架，將應用程式的組件劃分為三個層級。這些層級不一定對應到網路上不同計算機的實體位置，而是應用程式的邏輯層級。應用程式的物理拓撲可以根據系統需求而有所變化。
+A user-management Web API organised as a classic **three-layer architecture**: presentation, business logic and data access. The three-layer model is a logical design framework - the layers do not have to map to different physical machines; the physical topology can change with the system's needs.
 
-## 1. ApiService
-- **角色**：ApiService 是應用程式的 **表示層（Presentation Layer）**，負責處理來自客戶端的 API 請求並返回相應的結果。
-- **功能**：它接收來自客戶端（如網頁、行動應用等）的 HTTP 請求，調用業務邏輯或服務層，並將處理結果返回給客戶端。通常會以 JSON 格式結構化返回數據。
-- **責任**：
-  - 處理 HTTP 請求（如 GET、POST、PUT、DELETE 等）並轉發至相應的服務方法。
-  - 驗證請求的有效性並返回錯誤或成功的訊息。
-  - 將服務層的結果格式化為 JSON 並返回給客戶端。
+## Projects
 
-## 2. Core
-- **角色**：Core 是應用程式的基礎層，包含了應用程式的核心邏輯、共享組件和公共接口。
-- **功能**：這一層定義了應用程式的核心商業邏輯、共享功能、接口和服務。Core 層為其他層提供了共同的功能或抽象，讓系統更加模組化且容易維護。
-- **責任**：
-  - 定義公共的接口（例如：`IUserRepository`、`IUserService`），讓其他層來實作。
-  - 提供跨應用程式使用的功能，比如配置設置、依賴注入、日誌記錄、認證等。
-  - 集中管理應用層的邏輯，讓其他層可以共用。
+### 1. ApiService - presentation layer
+`GHLearning.ThreeLayer.ApiService` handles API requests from clients and returns the results.
+- Receives HTTP requests (GET, POST, PATCH ...) from web or mobile clients and forwards them to the service layer through MediatR.
+- Validates requests and returns error or success messages.
+- Formats the service layer's results as JSON.
 
-## 3. Migrations
-- **角色**：Migrations 負責管理 **資料庫模式** 的變更，特別是當使用 **物件關聯映射（ORM）** 框架，如 Entity Framework 時，Migrations 用來自動化資料庫結構的更新。
-- **功能**：當資料模型（例如類別或屬性）發生變更時，Migrations 會生成相應的 SQL 指令或命令，來更新資料庫結構。
-- **責任**：
-  - 根據資料模型的變更生成資料庫遷移腳本，修改資料庫結構。
-  - 確保資料庫結構與應用程式中的模型保持一致。
-  - 在資料庫升級過程中保證資料結構的一致性，讓開發人員可以輕鬆應用這些變更。
+### 2. Core - shared foundation
+`GHLearning.ThreeLayer.Core` holds the shared interfaces and components that the other layers use.
+- Defines interfaces such as `IUserRepository`, `IUserLogRepository`, `IPasswordHasher` and `IAesCryptography` for other layers to implement or consume.
+- Provides cross-cutting helpers: BCrypt password hashing, AES-CBC encryption, sequential GUID and user ID generators, DI registration.
 
-## 4. Repository
-- **角色**：Repository 層實現了 **Repository 設計模式**，負責將資料存取邏輯與業務邏輯層分離。應用程式不直接與資料庫交互，而是通過 Repository 層來處理 CRUD（創建、讀取、更新、刪除）操作。
-- **功能**：這一層封裝了資料庫交互邏輯，提供統一的資料操作接口，讓其他層只需與 Repository 進行交互，而不需要知道底層的資料存取實現。
-- **責任**：
-  - 提供資料庫的操作接口，實現資料存取的 CRUD 操作。
-  - 隔離資料庫的細節，使業務邏輯層（Service）不需要直接處理資料庫邏輯。
-  - 使資料存取邏輯更加可測試，例如可以使用模擬（Mock）來進行單元測試。
+### 3. Migrations - database schema
+`GHLearning.ThreeLayer.Migrations` manages schema changes with Entity Framework Core migrations.
+- Generates migration scripts when the data model changes.
+- Keeps the database schema consistent with the application's models.
 
-## 5. Services
-- **角色**：Service 層包含應用程式的 **業務邏輯層（Business Logic Layer）**，它負責執行具體的業務邏輯，並與 Repository 層交互進行數據存取操作。
-- **功能**：服務層實現應用程式的商業邏輯，它與 Repository 層交互來檢索或修改數據，並根據業務需求執行相應的操作，最終將處理結果返回給表示層（ApiService）。
-- **責任**：
-  - 實現具體的業務邏輯（例如，數據驗證、計算、業務流程處理等）。
-  - 通過調用 Repository 層來獲取或更新資料，並應用商業邏輯。
-  - 返回結果給 ApiService 層或其他消費者，作為最終輸出。
+### 4. Repository - data access layer
+`GHLearning.ThreeLayer.Repository` implements the **Repository pattern** to separate data access from business logic.
+- Implements `UserRepository` and `UserLogRepository` over EF Core (`SampleContext`, MySQL).
+- Hides database details from the service layer and makes data access testable with mocks.
+- Registered with Scrutor assembly scanning.
 
----
+### 5. Service - business logic layer
+`GHLearning.ThreeLayer.Service` contains the business logic as MediatR request handlers (`UserAddRequestHandler`, `UserGetRequestHandler`, `UserUpdateNickNameRequestHandler`).
+- Implements validation, calculations and business flows.
+- Calls the repository layer to read and update data.
+- Returns results to ApiService.
 
-### **總結：**
+### Summary
+- **ApiService** handles client requests, calls business logic and returns results.
+- **Core** defines shared interfaces and services for the other layers.
+- **Migrations** keeps the database schema in step with the model.
+- **Repository** implements database operations.
+- **Service** implements business logic and calls the repository layer.
 
-在這個三層架構中：
-- **ApiService** 層是表示層，處理來自客戶端的請求，調用業務邏輯並返回結果。
-- **Core** 層是核心層，定義了應用的基礎業務邏輯、公共接口和共享服務，為其他層提供基礎設施。
-- **Migrations** 層負責管理資料庫的遷移，保證資料庫結構與應用程式模型的一致性。
-- **Repository** 層負責實現資料庫操作，封裝與資料庫的交互邏輯。
-- **Service** 層處理具體的業務邏輯，並調用 Repository 層進行資料操作。
+## Endpoints
+
+Routes are lowercase (`LowercaseUrls = true`).
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/users` | Create a user |
+| `GET` | `/api/users/{account}` | Get a user |
+| `PATCH` | `/api/users/{account}/nickname` | Update a user's nickname |
+
+## Getting started
+
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and MySQL (connection string `MySql` in `appsettings.Development.json`).
+
+```bash
+dotnet build
+dotnet test
+dotnet run --project src/GHLearning.ThreeLayer.ApiService
+```
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.
