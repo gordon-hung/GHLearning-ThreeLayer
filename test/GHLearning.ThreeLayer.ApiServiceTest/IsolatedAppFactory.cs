@@ -14,13 +14,14 @@ namespace GHLearning.ThreeLayer.ApiServiceTest;
 /// <summary>
 /// Hosts the real startup pipeline in memory. MySQL is replaced by a database that only exists inside this process.
 /// </summary>
-public sealed class IsolatedAppFactory(string environment = "Development") : WebApplicationFactory<UsersController>
+public sealed class IsolatedAppFactory(string environment = "Development", string seedUserPassword = "seed-password") : WebApplicationFactory<UsersController>
 {
 	private readonly string _databaseName = Guid.NewGuid().ToString();
 
 	protected override void ConfigureWebHost(IWebHostBuilder builder)
 		=> builder
 			.UseEnvironment(environment)
+			.UseSetting("SeedUserPassword", seedUserPassword)
 			.UseSetting("ConnectionStrings:MySql", "Server=mysql.invalid;Database=sample;")
 			.ConfigureTestServices(services =>
 			{

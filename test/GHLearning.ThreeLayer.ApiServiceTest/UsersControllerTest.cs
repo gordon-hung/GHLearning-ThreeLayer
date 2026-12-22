@@ -34,6 +34,17 @@ public sealed class UsersControllerTest : IDisposable
 	}
 
 	[Fact]
+	public async Task Startup_Does_Not_Seed_Users_Without_Password()
+	{
+		using var factory = new IsolatedAppFactory(seedUserPassword: string.Empty);
+		using var client = factory.CreateClient();
+
+		using var context = factory.Services.GetRequiredService<IDbContextFactory<SampleContext>>().CreateDbContext();
+
+		Assert.Equal(0, await context.Users.CountAsync());
+	}
+
+	[Fact]
 	public async Task Add_Stores_User_With_Hashed_Password_And_Log()
 	{
 		using var response = await _client.PostAsJsonAsync("/api/users", new { Account = "Tester", Password = "plain-text", NickName = "Test User" });

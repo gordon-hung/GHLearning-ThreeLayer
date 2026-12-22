@@ -63,6 +63,8 @@ dotnet test
 dotnet run --project src/GHLearning.ThreeLayer.ApiService
 ```
 
+To create the sample users `gordon` and `andy` at startup, set a password for them in the `SeedUserPassword` environment variable. Without it no user is created; never commit the password.
+
 No MySQL server is needed: the tests use the EF Core in-memory provider and substitutes.
 
 ## For AI agents

@@ -75,10 +75,11 @@ app.UseHealthChecks("/healthz", new Microsoft.AspNetCore.Diagnostics.HealthCheck
 	}
 });
 
-using (var scope = app.Services.CreateScope())
+// 未設定 SeedUserPassword 時不建立預設使用者
+if (app.Configuration["SeedUserPassword"] is { Length: > 0 } password)
 {
+	using var scope = app.Services.CreateScope();
 	var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
-	var password = "1qaz2wsx";
 
 	if (await mediator.Send(new UserGetRequest("gordon")).ConfigureAwait(false) is null)
 	{

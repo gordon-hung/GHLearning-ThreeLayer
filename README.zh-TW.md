@@ -63,6 +63,8 @@ dotnet test
 dotnet run --project src/GHLearning.ThreeLayer.ApiService
 ```
 
+若要在啟動時建立範例使用者 `gordon` 與 `andy`，請以環境變數 `SeedUserPassword` 設定他們的密碼。未設定時不會建立任何使用者；請勿將密碼 commit 進儲存庫。
+
 不需要 MySQL 伺服器：測試使用 EF Core in-memory provider 與替身。
 
 ## 給 AI agent
