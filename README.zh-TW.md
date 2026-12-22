@@ -1,5 +1,7 @@
 # ghlearning-threelayer
 
+[![.NET](https://github.com/gordon-hung/ghlearning-threelayer/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-threelayer/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-threelayer/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-threelayer)
+
 [English](README.md) | **繁體中文**
 
 以經典 **三層式架構**（表示層、業務邏輯層、資料存取層）組織的使用者管理 Web API。三層架構模型是邏輯設計的基礎框架，各層不一定對應到網路上不同計算機的實體位置，而是應用程式的邏輯層級；應用程式的實體拓撲可以依系統需求而變化。
@@ -60,6 +62,8 @@ dotnet build
 dotnet test
 dotnet run --project src/GHLearning.ThreeLayer.ApiService
 ```
+
+不需要 MySQL 伺服器：測試使用 EF Core in-memory provider 與替身。
 
 ## 給 AI agent
 

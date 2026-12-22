@@ -1,5 +1,7 @@
 # ghlearning-threelayer
 
+[![.NET](https://github.com/gordon-hung/ghlearning-threelayer/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-threelayer/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-threelayer/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-threelayer)
+
 **English** | [繁體中文](README.zh-TW.md)
 
 A user-management Web API organised as a classic **three-layer architecture**: presentation, business logic and data access. The three-layer model is a logical design framework - the layers do not have to map to different physical machines; the physical topology can change with the system's needs.
@@ -60,6 +62,8 @@ dotnet build
 dotnet test
 dotnet run --project src/GHLearning.ThreeLayer.ApiService
 ```
+
+No MySQL server is needed: the tests use the EF Core in-memory provider and substitutes.
 
 ## For AI agents
 

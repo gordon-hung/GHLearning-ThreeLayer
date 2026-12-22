@@ -25,6 +25,8 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.ThreeLayer.Migrations/GHLearning.ThreeLayer.Migrations.csproj` (library/app)
   - `src/GHLearning.ThreeLayer.Repository/GHLearning.ThreeLayer.Repository.csproj` (library/app)
   - `src/GHLearning.ThreeLayer.Service/GHLearning.ThreeLayer.Service.csproj` (library/app)
+  - `test/GHLearning.ThreeLayer.ApiServiceTest/GHLearning.ThreeLayer.ApiServiceTest.csproj` (tests)
+  - `test/GHLearning.ThreeLayer.MigrationsTest/GHLearning.ThreeLayer.MigrationsTest.csproj` (tests)
   - `test/GHLearning.ThreeLayer.RepositoryTest/GHLearning.ThreeLayer.RepositoryTest.csproj` (tests)
   - `test/GHLearning.ThreeLayer.ServiceTest/GHLearning.ThreeLayer.ServiceTest.csproj` (tests)
 
@@ -36,7 +38,9 @@ dotnet build
 dotnet test
 ```
 
-CI runs on GitHub Actions: `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
+Tests must stay isolated: never connect to a real MySQL server or any other external service. Replace clients with substitutes or in-memory implementations, and start the app through `IsolatedAppFactory`. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
+
+CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 
 ## Conventions
 
