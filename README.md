@@ -1,6 +1,6 @@
-# ghlearning-threelayer
+# ghlearning-three-layer-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-threelayer/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-threelayer/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-threelayer/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-threelayer)
+[![.NET](https://github.com/gordon-hung/ghlearning-three-layer-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-three-layer-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-three-layer-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-three-layer-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -9,29 +9,29 @@ A user-management Web API organised as a classic **three-layer architecture**: p
 ## Projects
 
 ### 1. ApiService - presentation layer
-`GHLearning.ThreeLayer.ApiService` handles API requests from clients and returns the results.
+`GHLearning.ThreeLayerSample.ApiService` handles API requests from clients and returns the results.
 - Receives HTTP requests (GET, POST, PATCH ...) from web or mobile clients and forwards them to the service layer through MediatR.
 - Validates requests and returns error or success messages.
 - Formats the service layer's results as JSON.
 
 ### 2. Core - shared foundation
-`GHLearning.ThreeLayer.Core` holds the shared interfaces and components that the other layers use.
+`GHLearning.ThreeLayerSample.Core` holds the shared interfaces and components that the other layers use.
 - Defines interfaces such as `IUserRepository`, `IUserLogRepository`, `IPasswordHasher` and `IAesCryptography` for other layers to implement or consume.
 - Provides cross-cutting helpers: BCrypt password hashing, AES-CBC encryption, sequential GUID and user ID generators, DI registration.
 
 ### 3. Migrations - database schema
-`GHLearning.ThreeLayer.Migrations` manages schema changes with Entity Framework Core migrations.
+`GHLearning.ThreeLayerSample.Migrations` manages schema changes with Entity Framework Core migrations.
 - Generates migration scripts when the data model changes.
 - Keeps the database schema consistent with the application's models.
 
 ### 4. Repository - data access layer
-`GHLearning.ThreeLayer.Repository` implements the **Repository pattern** to separate data access from business logic.
+`GHLearning.ThreeLayerSample.Repository` implements the **Repository pattern** to separate data access from business logic.
 - Implements `UserRepository` and `UserLogRepository` over EF Core (`SampleContext`, MySQL).
 - Hides database details from the service layer and makes data access testable with mocks.
 - Registered with Scrutor assembly scanning.
 
 ### 5. Service - business logic layer
-`GHLearning.ThreeLayer.Service` contains the business logic as MediatR request handlers (`UserAddRequestHandler`, `UserGetRequestHandler`, `UserUpdateNickNameRequestHandler`).
+`GHLearning.ThreeLayerSample.Service` contains the business logic as MediatR request handlers (`UserAddRequestHandler`, `UserGetRequestHandler`, `UserUpdateNickNameRequestHandler`).
 - Implements validation, calculations and business flows.
 - Calls the repository layer to read and update data.
 - Returns results to ApiService.
@@ -60,7 +60,7 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and MySQL (c
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.ThreeLayer.ApiService
+dotnet run --project src/GHLearning.ThreeLayerSample.ApiService
 ```
 
 To create the sample users `gordon` and `andy` at startup, set a password for them in the `SeedUserPassword` environment variable. Without it no user is created; never commit the password.

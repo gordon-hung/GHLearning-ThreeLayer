@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-threelayer**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-three-layer-sample**.
 
 ## Read the README first
 
@@ -15,20 +15,20 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-threelayer`
-- Solution: `GHLearning.ThreeLayer.sln`
+- GitHub: `gordon-hung/ghlearning-three-layer-sample`
+- Solution: `GHLearning.ThreeLayerSample.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.ThreeLayer.ApiService/GHLearning.ThreeLayer.ApiService.csproj` (web)
-  - `src/GHLearning.ThreeLayer.Core/GHLearning.ThreeLayer.Core.csproj` (library/app)
-  - `src/GHLearning.ThreeLayer.Migrations/GHLearning.ThreeLayer.Migrations.csproj` (library/app)
-  - `src/GHLearning.ThreeLayer.Repository/GHLearning.ThreeLayer.Repository.csproj` (library/app)
-  - `src/GHLearning.ThreeLayer.Service/GHLearning.ThreeLayer.Service.csproj` (library/app)
-  - `test/GHLearning.ThreeLayer.ApiServiceTest/GHLearning.ThreeLayer.ApiServiceTest.csproj` (tests)
-  - `test/GHLearning.ThreeLayer.MigrationsTest/GHLearning.ThreeLayer.MigrationsTest.csproj` (tests)
-  - `test/GHLearning.ThreeLayer.RepositoryTest/GHLearning.ThreeLayer.RepositoryTest.csproj` (tests)
-  - `test/GHLearning.ThreeLayer.ServiceTest/GHLearning.ThreeLayer.ServiceTest.csproj` (tests)
+  - `src/GHLearning.ThreeLayerSample.ApiService/GHLearning.ThreeLayerSample.ApiService.csproj` (web)
+  - `src/GHLearning.ThreeLayerSample.Core/GHLearning.ThreeLayerSample.Core.csproj` (library/app)
+  - `src/GHLearning.ThreeLayerSample.Migrations/GHLearning.ThreeLayerSample.Migrations.csproj` (library/app)
+  - `src/GHLearning.ThreeLayerSample.Repository/GHLearning.ThreeLayerSample.Repository.csproj` (library/app)
+  - `src/GHLearning.ThreeLayerSample.Service/GHLearning.ThreeLayerSample.Service.csproj` (library/app)
+  - `test/GHLearning.ThreeLayerSample.ApiServiceTest/GHLearning.ThreeLayerSample.ApiServiceTest.csproj` (tests)
+  - `test/GHLearning.ThreeLayerSample.MigrationsTest/GHLearning.ThreeLayerSample.MigrationsTest.csproj` (tests)
+  - `test/GHLearning.ThreeLayerSample.RepositoryTest/GHLearning.ThreeLayerSample.RepositoryTest.csproj` (tests)
+  - `test/GHLearning.ThreeLayerSample.ServiceTest/GHLearning.ThreeLayerSample.ServiceTest.csproj` (tests)
 
 ## Build and test
 
